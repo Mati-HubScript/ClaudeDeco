@@ -10,6 +10,8 @@ add_library(${PROJECT_NAME} SHARED
     src/SettingsManager.cpp
     src/UIManager.cpp
     src/EditorIntegration.cpp
+    src/GeminiProvider.cpp
+    src/AIManager.cpp
 )
 
 if (NOT DEFINED ENV{GEODE_SDK})
