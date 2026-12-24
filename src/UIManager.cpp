@@ -2,6 +2,7 @@
 #include "SettingsManager.hpp"
 #include "AIManager.hpp"
 #include "PromptBuilder.hpp"
+#include "JSONParser.hpp"
 
 #include <Geode/Geode.hpp>
 #include <Geode/ui/Popup.hpp>
@@ -77,28 +78,23 @@ protected:
             m_ids
         });
 
+        auto limit = static_cast<std::size_t>(PromptBuilder::objectLimit(
+            SettingsManager::detailLevel(),
+            static_cast<int>(SettingsManager::maxObjects())
+        ));
+
         Notification::create("Generando decoracion...", NotificationIcon::Loading, 3.f)->show();
-        AIManager::get().generate(prompt, [](Result<std::string> result) {
+        AIManager::get().generate(prompt, [ids = m_ids, limit](Result<std::string> result) {
             if (!result) return alert(result.unwrapErr());
 
-            auto text = result.unwrap();
-            auto start = text.find('{');
-            auto end = text.rfind('}');
-            if (start == std::string::npos || end == std::string::npos || end < start) {
-                return alert("La IA no devolvio JSON. Intenta otra vez.");
-            }
+            auto parsed = JSONParser::parse(result.unwrap(), ids, limit);
+            if (!parsed) return alert(parsed.unwrapErr());
 
-            auto parsed = matjson::parse(text.substr(start, end - start + 1));
-            if (!parsed) return alert("JSON incompleto o mal formado. Prueba un detalle menor.");
-
-            auto const value = parsed.unwrap();
-            auto const& objects = value["objects"];
-            if (!objects.isArray()) return alert("El JSON no tiene la lista de objetos");
-
-            log::info("JSON generado: {}", value.dump());
-            auto summary = value["summary"].asString().unwrapOr("Sin resumen");
-            if (summary.size() > 150) summary.resize(150);
-            alert(fmt::format("JSON recibido: {} objetos\n{}", objects.size(), summary));
+            auto decoration = parsed.unwrap();
+            alert(fmt::format(
+                "Objetos validos: {}\nDescartados: {}\n{}",
+                decoration.objects.size(), decoration.rejected, decoration.summary
+            ));
         });
     }
 
