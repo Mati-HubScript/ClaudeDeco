@@ -7,10 +7,20 @@ namespace aid {
 web::WebFuture OpenRouterProvider::send(
     std::string const& prompt,
     std::string const& apiKey,
-    std::string const& model
+    std::string const& model,
+    std::string const& imageBase64
 ) const {
     auto messages = matjson::Value::array();
-    messages.push(matjson::makeObject({ { "role", "user" }, { "content", prompt } }));
+    matjson::Value content = prompt;
+    if (!imageBase64.empty()) {
+        content = matjson::Value::array();
+        content.push(matjson::makeObject({ { "type", "text" }, { "text", prompt } }));
+        content.push(matjson::makeObject({
+            { "type", "image_url" },
+            { "image_url", matjson::makeObject({ { "url", "data:image/png;base64," + imageBase64 } }) }
+        }));
+    }
+    messages.push(matjson::makeObject({ { "role", "user" }, { "content", content } }));
 
     auto body = matjson::makeObject({ { "model", model }, { "messages", messages } });
 

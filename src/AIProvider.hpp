@@ -15,7 +15,8 @@ public:
     virtual geode::utils::web::WebFuture send(
         std::string const& prompt,
         std::string const& apiKey,
-        std::string const& model
+        std::string const& model,
+        std::string const& imageBase64
     ) const = 0;
 
     // Devuelve el texto generado o un mensaje de error para el usuario.

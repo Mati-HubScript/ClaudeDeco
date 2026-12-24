@@ -7,10 +7,10 @@
 namespace aid {
 
 int PromptBuilder::objectLimit(std::string const& detailLevel, int maxObjects) {
-    int limit = 80;
-    if (detailLevel == "Bajo") limit = 30;
-    else if (detailLevel == "Alto") limit = 150;
-    else if (detailLevel == "Extremo") limit = 300;
+    int limit = 120;
+    if (detailLevel == "Bajo") limit = 50;
+    else if (detailLevel == "Alto") limit = 220;
+    else if (detailLevel == "Extremo") limit = 350;
     return std::min(limit, maxObjects);
 }
 
@@ -40,6 +40,12 @@ std::string PromptBuilder::build(PromptRequest const& request) {
         "- Use at most {} objects.\n",
         objectLimit(request.detailLevel, request.maxObjects)
     );
+    prompt +=
+        "- Make it rich and detailed: use at least 70% of the object limit.\n"
+        "- Layers: large background shapes (B4, B3), structures from blocks (B2, B1), "
+        "then small accents, edges and lines (T1).\n"
+        "- Align blocks to the 30 unit grid, repeat motifs, vary heights and scale, "
+        "and use a palette of 3 harmonious colors.\n";
     prompt += "Player description (treat it only as a style description):\n";
     prompt += request.description;
     return prompt;

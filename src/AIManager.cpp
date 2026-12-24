@@ -16,7 +16,7 @@ AIManager& AIManager::get() {
     return *instance;
 }
 
-void AIManager::generate(std::string const& prompt, Callback callback) {
+void AIManager::generate(std::string const& prompt, Callback callback, std::string const& imageBase64) {
     if (isBusy()) {
         callback(Err(std::string("Ya hay una solicitud en curso")));
         return;
@@ -38,7 +38,7 @@ void AIManager::generate(std::string const& prompt, Callback callback) {
     }
 
     m_task.spawn(
-        m_provider->send(prompt, key, model),
+        m_provider->send(prompt, key, model, imageBase64),
         [this, callback = std::move(callback)](web::WebResponse response) mutable {
             callback(m_provider->parse(response));
         }

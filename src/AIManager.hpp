@@ -15,7 +15,7 @@ public:
     static AIManager& get();
 
     // Asincrono: el callback se ejecuta en el hilo principal.
-    void generate(std::string const& prompt, Callback callback);
+    void generate(std::string const& prompt, Callback callback, std::string const& imageBase64 = "");
     void cancel();
     bool isBusy() const;
 

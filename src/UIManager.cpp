@@ -2,6 +2,8 @@
 #include "AIManager.hpp"
 #include "DecorationGenerator.hpp"
 #include "JSONParser.hpp"
+#include "ObjectSheet.hpp"
+#include "Catalog.hpp"
 #include "PromptBuilder.hpp"
 #include "SettingsManager.hpp"
 #include "UndoManager.hpp"
@@ -95,6 +97,12 @@ protected:
             static_cast<int>(zone.size.width), static_cast<int>(zone.size.height)
         });
 
+        auto sheet = ObjectSheet::render(m_ids);
+        if (!sheet.empty()) {
+            prompt += "\nThe attached image shows the allowed objects, each with its ID below. "
+                "Study their shapes and choose each object by how it looks.";
+        }
+
         hideProgress();
         progress = Notification::create("Generando decoracion...", NotificationIcon::Loading, 0.f);
         progress->show();
@@ -123,7 +131,7 @@ protected:
                     alert(fmt::format("Objetos creados: {}", count));
                 }
             );
-        });
+        }, sheet);
     }
 
     void onStop(CCObject*) {
@@ -152,7 +160,7 @@ protected:
     std::vector<int> m_ids;
 
     bool init() {
-        if (!Popup::init(360.f, 230.f)) return false;
+        if (!Popup::init(360.f, 280.f)) return false;
         this->setTitle("AI Decorator");
 
         auto info = CCLabelBMFont::create(
@@ -176,6 +184,7 @@ protected:
         this->addButton("Decorar", menu_selector(MainPopup::onDecorate), { -110.f, -84.f });
         this->addButton("Deshacer", menu_selector(MainPopup::onUndo), { 0.f, -84.f });
         this->addButton("Ajustes", menu_selector(MainPopup::onSettings), { 110.f, -84.f });
+        this->addButton("Catalogo", menu_selector(MainPopup::onCatalog), { 0.f, -118.f });
         return true;
     }
 
@@ -230,6 +239,10 @@ protected:
     void onUndo(CCObject*) {
         auto count = UndoManager::undo(currentEditor());
         alert(count ? fmt::format("Objetos eliminados: {}", count) : std::string("Nada que deshacer"));
+    }
+
+    void onCatalog(CCObject*) {
+        Catalog::start();
     }
 
     void onSettings(CCObject*) {

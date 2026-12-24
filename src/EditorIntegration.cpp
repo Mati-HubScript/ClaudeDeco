@@ -49,8 +49,10 @@ class $modify(AIDEditorUI, EditorUI) {
         // La IA solo puede usar los IDs de los objetos seleccionados.
         std::vector<int> ids;
         for (auto object : CCArrayExt<GameObject*>(this->getSelectedObjects())) {
-            // Solo decoracion: nada de pinchos, orbes, portales ni bloques.
-            if (object->m_objectType != GameObjectType::Decoration) continue;
+            // Decoracion y bloques: nada de pinchos, orbes ni portales.
+            auto type = object->m_objectType;
+            if (type != GameObjectType::Decoration && type != GameObjectType::Solid
+                && type != GameObjectType::Slope) continue;
             int id = object->m_objectID;
             if (std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
         }
