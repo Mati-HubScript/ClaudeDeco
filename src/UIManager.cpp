@@ -3,6 +3,7 @@
 #include "AIManager.hpp"
 #include "PromptBuilder.hpp"
 #include "JSONParser.hpp"
+#include "DecorationGenerator.hpp"
 
 #include <Geode/Geode.hpp>
 #include <Geode/ui/Popup.hpp>
@@ -91,10 +92,20 @@ protected:
             if (!parsed) return alert(parsed.unwrapErr());
 
             auto decoration = parsed.unwrap();
-            alert(fmt::format(
-                "Objetos validos: {}\nDescartados: {}\n{}",
+            auto text = fmt::format(
+                "Validos: {} - Descartados: {}\n{}\nCrear en el centro de la vista?",
                 decoration.objects.size(), decoration.rejected, decoration.summary
-            ));
+            );
+            geode::createQuickPopup(
+                "AI Decorator", text, "No", "Crear",
+                [decoration = std::move(decoration)](auto, bool create) {
+                    if (!create) return;
+                    auto editor = GameManager::get()->m_levelEditorLayer;
+                    if (!editor) return alert("Abre el editor para crear los objetos");
+                    auto count = DecorationGenerator::apply(editor, decoration);
+                    alert(fmt::format("Objetos creados: {}", count));
+                }
+            );
         });
     }
 
