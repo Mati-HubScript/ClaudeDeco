@@ -1,0 +1,44 @@
+#include "UIManager.hpp"
+
+#include <Geode/Geode.hpp>
+#include <Geode/modify/EditorUI.hpp>
+
+using namespace geode::prelude;
+
+class $modify(AIDEditorUI, EditorUI) {
+    struct Fields {
+        CCMenu* m_menu = nullptr;
+    };
+
+    bool init(LevelEditorLayer* editor) {
+        if (!EditorUI::init(editor)) return false;
+
+        auto sprite = ButtonSprite::create("AI", "goldFont.fnt", "GJ_button_01.png", 0.8f);
+        sprite->setScale(0.7f);
+
+        auto button = CCMenuItemSpriteExtra::create(
+            sprite, this, menu_selector(AIDEditorUI::onAIDecorator)
+        );
+        button->setID("open-button"_spr);
+
+        auto size = CCDirector::get()->getWinSize();
+        auto menu = CCMenu::create();
+        menu->setID("menu"_spr);
+        menu->setPosition({ size.width - 30.f, size.height - 100.f });
+        menu->addChild(button);
+        this->addChild(menu, 10);
+        m_fields->m_menu = menu;
+
+        return true;
+    }
+
+    // Oculta el boton junto con el resto de la interfaz (p. ej. al probar).
+    void showUI(bool show) {
+        EditorUI::showUI(show);
+        if (m_fields->m_menu) m_fields->m_menu->setVisible(show);
+    }
+
+    void onAIDecorator(CCObject*) {
+        aid::UIManager::showStatus();
+    }
+};
