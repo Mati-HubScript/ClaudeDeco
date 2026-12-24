@@ -81,13 +81,13 @@ protected:
     void onTest(CCObject*) {
         if (AIManager::get().isBusy()) return alert("Ya hay una prueba en curso");
 
-        Notification::create("Consultando Gemini...", NotificationIcon::Loading, 2.f)->show();
+        Notification::create("Consultando OpenRouter...", NotificationIcon::Loading, 2.f)->show();
         // No captura el popup: puede cerrarse antes de que llegue la respuesta.
         AIManager::get().generate("Responde solo con la palabra: conectado", [](Result<std::string> result) {
             if (!result) return alert(result.unwrapErr());
             auto text = result.unwrap();
             if (text.size() > 120) text.resize(120);
-            alert("Gemini responde: " + text);
+            alert("La IA responde: " + text);
         });
     }
 

@@ -7,7 +7,7 @@ using namespace geode::prelude;
 namespace aid {
 
 std::string SettingsManager::model() {
-    return Mod::get()->getSettingValue<std::string>("gemini-model");
+    return Mod::get()->getSettingValue<std::string>("ai-model");
 }
 
 std::string SettingsManager::detailLevel() {
@@ -19,11 +19,11 @@ std::int64_t SettingsManager::maxObjects() {
 }
 
 std::string SettingsManager::apiKey() {
-    return Mod::get()->getSavedValue<std::string>("gemini-api-key");
+    return Mod::get()->getSavedValue<std::string>("openrouter-api-key");
 }
 
 void SettingsManager::setApiKey(std::string const& key) {
-    Mod::get()->setSavedValue<std::string>("gemini-api-key", key);
+    Mod::get()->setSavedValue<std::string>("openrouter-api-key", key);
 }
 
 bool SettingsManager::hasApiKey() {

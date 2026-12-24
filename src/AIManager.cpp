@@ -8,7 +8,7 @@ using namespace geode::prelude;
 
 namespace aid {
 
-AIManager::AIManager() : m_provider(std::make_unique<GeminiProvider>()) {}
+AIManager::AIManager() : m_provider(std::make_unique<OpenRouterProvider>()) {}
 
 AIManager& AIManager::get() {
     // Se mantiene vivo hasta el cierre del juego a proposito.
@@ -30,7 +30,7 @@ void AIManager::generate(std::string const& prompt, Callback callback) {
 
     auto model = SettingsManager::model();
     bool validModel = !model.empty() && std::all_of(model.begin(), model.end(), [](unsigned char c) {
-        return std::isalnum(c) || c == '-' || c == '.';
+        return std::isalnum(c) || c == '-' || c == '.' || c == '/' || c == ':' || c == '_';
     });
     if (!validModel) {
         callback(Err(std::string("Nombre de modelo no valido")));

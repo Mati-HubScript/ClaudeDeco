@@ -1,7 +1,5 @@
 #include "GeminiProvider.hpp"
 
-#include <chrono>
-
 using namespace geode::prelude;
 
 namespace aid {

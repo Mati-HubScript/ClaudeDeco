@@ -1,6 +1,6 @@
 #pragma once
 
-#include "GeminiProvider.hpp"
+#include "OpenRouterProvider.hpp"
 
 #include <Geode/utils/async.hpp>
 
