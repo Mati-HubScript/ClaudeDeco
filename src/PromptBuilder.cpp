@@ -28,12 +28,13 @@ std::string PromptBuilder::build(PromptRequest const& request) {
         "\"rotation\":0,\"scaleX\":1,\"scaleY\":1,\"color\":\"#RRGGBB\","
         "\"opacity\":1,\"zLayer\":\"B1\"}]}\n"
         "Rules:\n"
-        "- Zone: x from 0 to 600, y from 0 to 300. One grid block is 30 units.\n"
+        "- One grid block is 30 units.\n"
         "- zLayer is one of B4, B3, B2, B1, T1, T2, T3.\n"
         "- scaleX and scaleY from 0.1 to 4. rotation from 0 to 360. opacity from 0 to 1.\n"
         "- Do not place two identical objects at the same position.\n"
         "- Build a coherent composition: background, structures, then details.\n";
 
+    prompt += fmt::format("- Zone: x from 0 to {}, y from 0 to {}.\n", request.width, request.height);
     prompt += "- Use only these object IDs: " + ids + ".\n";
     prompt += fmt::format(
         "- Use at most {} objects.\n",

@@ -8,8 +8,8 @@ namespace aid {
 
 class DecorationGenerator {
 public:
-    // Crea los objetos en el centro de la vista. Devuelve cuantos se crearon.
-    static std::size_t apply(LevelEditorLayer* editor, Decoration const& decoration);
+    // Crea los objetos dentro de la zona. Devuelve cuantos se crearon.
+    static std::size_t apply(LevelEditorLayer* editor, Decoration const& decoration, cocos2d::CCPoint origin);
 };
 
 }

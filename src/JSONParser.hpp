@@ -26,14 +26,13 @@ struct Decoration {
 
 class JSONParser {
 public:
-    static constexpr float ZONE_WIDTH = 600.f;
-    static constexpr float ZONE_HEIGHT = 300.f;
-
     // Nunca ejecuta nada: solo lee datos y descarta lo que no cumpla.
     static geode::Result<Decoration> parse(
         std::string const& response,
         std::vector<int> const& allowedIds,
-        std::size_t maxObjects
+        std::size_t maxObjects,
+        float width,
+        float height
     );
 };
 

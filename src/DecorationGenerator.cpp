@@ -1,4 +1,5 @@
 #include "DecorationGenerator.hpp"
+#include "UndoManager.hpp"
 
 #include <Geode/binding/EditorUI.hpp>
 #include <Geode/binding/GameObject.hpp>
@@ -25,19 +26,10 @@ ZLayer toZLayer(std::string const& name) {
 
 }
 
-std::size_t DecorationGenerator::apply(LevelEditorLayer* editor, Decoration const& decoration) {
+std::size_t DecorationGenerator::apply(LevelEditorLayer* editor, Decoration const& decoration, CCPoint origin) {
     if (!editor) return 0;
 
-    auto size = CCDirector::get()->getWinSize();
-    auto center = editor->m_objectLayer->convertToNodeSpace({ size.width / 2.f, size.height / 2.f });
-
-    // Esquina inferior izquierda de la zona, alineada a la cuadricula.
-    CCPoint origin = {
-        std::max(0.f, std::floor((center.x - JSONParser::ZONE_WIDTH / 2.f) / 30.f) * 30.f),
-        std::max(0.f, std::floor((center.y - JSONParser::ZONE_HEIGHT / 2.f) / 30.f) * 30.f)
-    };
-
-    std::size_t created = 0;
+    std::vector<Ref<GameObject>> created;
     for (auto const& data : decoration.objects) {
         // noUndo = false: cada objeto queda en el historial del editor.
         auto object = editor->createObject(data.id, origin + CCPoint { data.x, data.y }, false);
@@ -47,11 +39,15 @@ std::size_t DecorationGenerator::apply(LevelEditorLayer* editor, Decoration cons
         object->updateCustomScaleX(data.scaleX);
         object->updateCustomScaleY(data.scaleY);
         object->m_zLayer = toZLayer(data.zLayer);
-        ++created;
+        // Es decoracion: no debe afectar al jugador.
+        object->m_isNoTouch = true;
+        created.push_back(object);
     }
 
     if (editor->m_editorUI) editor->m_editorUI->updateButtons();
-    return created;
+    auto count = created.size();
+    UndoManager::store(std::move(created));
+    return count;
 }
 
 }

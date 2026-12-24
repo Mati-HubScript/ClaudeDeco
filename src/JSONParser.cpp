@@ -39,7 +39,9 @@ bool validLayer(std::string const& layer) {
 Result<Decoration> JSONParser::parse(
     std::string const& response,
     std::vector<int> const& allowedIds,
-    std::size_t maxObjects
+    std::size_t maxObjects,
+    float width,
+    float height
 ) {
     if (response.size() > 200000) return Err(std::string("Respuesta demasiado grande"));
 
@@ -81,8 +83,8 @@ Result<Decoration> JSONParser::parse(
 
         DecorationObject object;
         object.id = *match;
-        object.x = number(item["x"], 0.f, 0.f, ZONE_WIDTH);
-        object.y = number(item["y"], 0.f, 0.f, ZONE_HEIGHT);
+        object.x = number(item["x"], 0.f, 0.f, width);
+        object.y = number(item["y"], 0.f, 0.f, height);
         object.rotation = std::fmod(number(item["rotation"], 0.f, -3600.f, 3600.f), 360.f);
         object.scaleX = number(item["scaleX"], 1.f, 0.1f, 4.f);
         object.scaleY = number(item["scaleY"], 1.f, 0.1f, 4.f);

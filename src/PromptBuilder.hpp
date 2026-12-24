@@ -10,6 +10,8 @@ struct PromptRequest {
     std::string detailLevel;
     int maxObjects;
     std::vector<int> objectIds;
+    int width = 600;
+    int height = 300;
 };
 
 class PromptBuilder {

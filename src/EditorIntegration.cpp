@@ -1,4 +1,6 @@
 #include "UIManager.hpp"
+#include "UndoManager.hpp"
+#include "Zone.hpp"
 
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorUI.hpp>
@@ -15,6 +17,8 @@ class $modify(AIDEditorUI, EditorUI) {
 
     bool init(LevelEditorLayer* editor) {
         if (!EditorUI::init(editor)) return false;
+        aid::UndoManager::clear();
+        aid::Zone::reset();
 
         auto sprite = ButtonSprite::create("AI", "goldFont.fnt", "GJ_button_01.png", 0.8f);
         sprite->setScale(0.7f);
@@ -45,11 +49,11 @@ class $modify(AIDEditorUI, EditorUI) {
         // La IA solo puede usar los IDs de los objetos seleccionados.
         std::vector<int> ids;
         for (auto object : CCArrayExt<GameObject*>(this->getSelectedObjects())) {
+            // Solo decoracion: nada de pinchos, orbes, portales ni bloques.
+            if (object->m_objectType != GameObjectType::Decoration) continue;
             int id = object->m_objectID;
             if (std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
         }
-        // Sin seleccion: bloque basico y pincho.
-        if (ids.empty()) ids = { 1, 8 };
         aid::UIManager::showStatus(std::move(ids));
     }
 };
