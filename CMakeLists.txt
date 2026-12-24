@@ -10,9 +10,10 @@ add_library(${PROJECT_NAME} SHARED
     src/SettingsManager.cpp
     src/UIManager.cpp
     src/EditorIntegration.cpp
-    src/GeminiProvider.cpp
     src/OpenRouterProvider.cpp
     src/AIManager.cpp
+    src/ObjectSheet.cpp
+    src/Catalog.cpp
     src/PromptBuilder.cpp
     src/JSONParser.cpp
     src/DecorationGenerator.cpp
