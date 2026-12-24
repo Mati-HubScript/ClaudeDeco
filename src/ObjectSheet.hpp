@@ -1,6 +1,7 @@
 #pragma once
 
-#include <filesystem>
+#include <Geode/Geode.hpp>
+
 #include <string>
 #include <vector>
 
@@ -11,7 +12,7 @@ class ObjectSheet {
 public:
     static constexpr std::size_t MAX_OBJECTS = 48;
 
-    static bool save(std::vector<int> const& ids, std::filesystem::path const& path);
+    static bool save(std::vector<int> const& ids, asp::fs::Path const& path);
 
     // PNG en base64, o texto vacio si no se pudo crear.
     static std::string render(std::vector<int> const& ids);

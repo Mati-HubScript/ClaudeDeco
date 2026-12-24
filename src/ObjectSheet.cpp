@@ -11,7 +11,7 @@ using namespace geode::prelude;
 
 namespace aid {
 
-bool ObjectSheet::save(std::vector<int> const& ids, std::filesystem::path const& path) {
+bool ObjectSheet::save(std::vector<int> const& ids, asp::fs::Path const& path) {
     int count = static_cast<int>(std::min(ids.size(), MAX_OBJECTS));
     if (count == 0) return false;
 
@@ -50,7 +50,9 @@ bool ObjectSheet::save(std::vector<int> const& ids, std::filesystem::path const&
 
     auto image = texture->newCCImage(true);
     if (!image) return false;
-    bool saved = image->saveToFile(geode::utils::string::pathToString(path).c_str(), false);
+    // En Geode v6 las rutas son asp::fs::Path.
+    std::string file(path.string());
+    bool saved = image->saveToFile(file.c_str(), false);
     image->release();
     return saved;
 }
