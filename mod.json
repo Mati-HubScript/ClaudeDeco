@@ -1,0 +1,32 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "version": "v1.0.0",
+    "id": "pulido.ai-decorator",
+    "name": "AI Decorator",
+    "developer": "Pulido",
+    "description": "Decora tus niveles describiendo lo que quieres.",
+    "settings": {
+        "gemini-model": {
+            "type": "string",
+            "name": "Modelo de Gemini",
+            "default": "gemini-3.8-flash"
+        },
+        "detail-level": {
+            "type": "string",
+            "name": "Nivel de detalle",
+            "default": "Medio",
+            "one-of": ["Bajo", "Medio", "Alto", "Extremo"]
+        },
+        "max-objects": {
+            "type": "int",
+            "name": "Maximo de objetos",
+            "default": 500,
+            "min": 50,
+            "max": 5000
+        }
+    }
+}
