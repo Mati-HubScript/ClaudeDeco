@@ -1,0 +1,29 @@
+#pragma once
+
+#include "GeminiProvider.hpp"
+
+#include <Geode/utils/async.hpp>
+
+#include <memory>
+
+namespace aid {
+
+class AIManager {
+public:
+    using Callback = geode::Function<void(geode::Result<std::string>)>;
+
+    static AIManager& get();
+
+    // Asincrono: el callback se ejecuta en el hilo principal.
+    void generate(std::string const& prompt, Callback callback);
+    void cancel();
+    bool isBusy() const;
+
+private:
+    AIManager();
+
+    std::unique_ptr<AIProvider> m_provider;
+    geode::async::TaskHolder<geode::utils::web::WebResponse> m_task;
+};
+
+}
