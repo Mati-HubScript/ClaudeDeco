@@ -2,4 +2,4 @@
 
 Decorador para el editor de Geometry Dash usando Gemini.
 
-**Estado:** Etapa 4 (validacion). Todavia no crea objetos.
+**Estado:** Etapa 5 (creacion de objetos). Sin color ni opacidad todavia.

@@ -15,6 +15,7 @@ add_library(${PROJECT_NAME} SHARED
     src/AIManager.cpp
     src/PromptBuilder.cpp
     src/JSONParser.cpp
+    src/DecorationGenerator.cpp
 )
 
 if (NOT DEFINED ENV{GEODE_SDK})
