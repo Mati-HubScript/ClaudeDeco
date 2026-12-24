@@ -3,6 +3,9 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorUI.hpp>
 
+#include <algorithm>
+#include <vector>
+
 using namespace geode::prelude;
 
 class $modify(AIDEditorUI, EditorUI) {
@@ -39,6 +42,14 @@ class $modify(AIDEditorUI, EditorUI) {
     }
 
     void onAIDecorator(CCObject*) {
-        aid::UIManager::showStatus();
+        // La IA solo puede usar los IDs de los objetos seleccionados.
+        std::vector<int> ids;
+        for (auto object : CCArrayExt<GameObject*>(this->getSelectedObjects())) {
+            int id = object->m_objectID;
+            if (std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
+        }
+        // Sin seleccion: bloque basico y pincho.
+        if (ids.empty()) ids = { 1, 8 };
+        aid::UIManager::showStatus(std::move(ids));
     }
 };
