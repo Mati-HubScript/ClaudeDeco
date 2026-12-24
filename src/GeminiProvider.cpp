@@ -23,7 +23,7 @@ web::WebFuture GeminiProvider::send(
     // La clave va en una cabecera, nunca en la URL.
     request.header("x-goog-api-key", apiKey);
     request.header("Content-Type", "application/json");
-    request.timeout(std::chrono::seconds(90));
+    request.timeout(asp::Duration::fromSecs(90));
     request.bodyJSON(body);
 
     return request.post(fmt::format(
