@@ -11,6 +11,7 @@ add_library(${PROJECT_NAME} SHARED
     src/UIManager.cpp
     src/EditorIntegration.cpp
     src/GeminiProvider.cpp
+    src/OpenRouterProvider.cpp
     src/AIManager.cpp
 )
 
