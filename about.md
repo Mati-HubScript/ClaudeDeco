@@ -2,4 +2,4 @@
 
 Decorador para el editor de Geometry Dash usando Gemini.
 
-**Estado:** Etapa 2 (conexion con OpenRouter). Todavia no genera objetos.
+**Estado:** Etapa 3 (prompts y JSON). Todavia no crea objetos.

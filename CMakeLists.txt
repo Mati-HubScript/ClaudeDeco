@@ -13,6 +13,7 @@ add_library(${PROJECT_NAME} SHARED
     src/GeminiProvider.cpp
     src/OpenRouterProvider.cpp
     src/AIManager.cpp
+    src/PromptBuilder.cpp
 )
 
 if (NOT DEFINED ENV{GEODE_SDK})
